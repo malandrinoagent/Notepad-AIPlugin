@@ -27,7 +27,7 @@ jobs:
         run: |
           rc.exe /Iinclude /Isrc /DUNICODE /D_UNICODE /fo res\NppPluginDemo.res res\NppPluginDemo.rc
           rc.exe /Iinclude /Isrc /DUNICODE /D_UNICODE /fo res\AIPanel.res res\AIPanel.rc
-          rc.exe /Iinclude /Isrc /DUNICODE /D_UNICODE /fo res\goLine.res res\goLine.rc
+          rc.exe /Iinclude /Isrc /Isrc/DockingFeature /DUNICODE /D_UNICODE /fo res\goLine.res res\goLine.rc
 
       - name: Build DLL (x64 Release)
         shell: cmd
