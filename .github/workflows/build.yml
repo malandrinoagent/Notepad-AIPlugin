@@ -16,12 +16,13 @@ jobs:
         with:
           arch: x64
 
-      - name: Compile resources
+      - name: Diagnostics
         shell: cmd
         run: |
-          rc.exe /Iinclude /Isrc /DUNICODE /D_UNICODE /fo res\NppPluginDemo.res res\NppPluginDemo.rc
-          rc.exe /Iinclude /Isrc /DUNICODE /D_UNICODE /fo res\AIPanel.res res\AIPanel.rc
-          rc.exe /Iinclude /Isrc /DUNICODE /D_UNICODE /fo res\goLine.res res\goLine.rc
+          where cl.exe
+          where rc.exe
+          echo INCLUDE=%INCLUDE%
+          echo LIB=%LIB%
 
       - name: Build DLL (x64 Release)
         shell: cmd
@@ -40,9 +41,9 @@ jobs:
             src\DockingFeature\StaticDialog.cpp ^
             src\Http\HttpClient.cpp ^
             src\Utils\Config.cpp ^
-            res\NppPluginDemo.res ^
-            res\AIPanel.res ^
-            res\goLine.res ^
+            res\NppPluginDemo.rc ^
+            res\AIPanel.rc ^
+            res\goLine.rc ^
             user32.lib kernel32.lib gdi32.lib comctl32.lib ole32.lib version.lib shlwapi.lib advapi32.lib
 
       - name: Upload DLL artifact
