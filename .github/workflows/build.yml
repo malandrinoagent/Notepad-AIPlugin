@@ -1,0 +1,52 @@
+name: Build Notepad++ AI Plugin x64
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup MSVC environment
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Compile resources
+        shell: cmd
+        run: |
+          rc.exe /Iinclude /Isrc /DUNICODE /D_UNICODE /fo res\NppPluginDemo.res res\NppPluginDemo.rc
+          rc.exe /Iinclude /Isrc /DUNICODE /D_UNICODE /fo res\AIPanel.res res\AIPanel.rc
+          rc.exe /Iinclude /Isrc /DUNICODE /D_UNICODE /fo res\goLine.res res\goLine.rc
+
+      - name: Build DLL (x64 Release)
+        shell: cmd
+        run: |
+          cl.exe /LD /DUNICODE /D_UNICODE /Iinclude /Isrc /Ilib /EHsc /O2 /Fe:bin64\notepad_aiplug.dll ^
+            src\NppPluginDemo.cpp ^
+            src\PluginDefinition.cpp ^
+            src\AIProviders\ClaudeProvider.cpp ^
+            src\AIProviders\GeminiProvider.cpp ^
+            src\AIProviders\OpenAIProvider.cpp ^
+            src\AIProviders\ProviderFactory.cpp ^
+            src\DockingFeature\AIPanelDlg.cpp ^
+            src\DockingFeature\DiffViewDlg.cpp ^
+            src\DockingFeature\GoToLineDlg.cpp ^
+            src\DockingFeature\SettingsDlg.cpp ^
+            src\DockingFeature\StaticDialog.cpp ^
+            src\Http\HttpClient.cpp ^
+            src\Utils\Config.cpp ^
+            res\NppPluginDemo.res ^
+            res\AIPanel.res ^
+            res\goLine.res ^
+            user32.lib kernel32.lib gdi32.lib comctl32.lib ole32.lib version.lib shlwapi.lib advapi32.lib
+
+      - name: Upload DLL artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: notepad-aiplug-x64
+          path: bin64\notepad_aiplug.dll
