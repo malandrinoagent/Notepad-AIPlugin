@@ -91,8 +91,30 @@ std::string OpenAIProvider::sendPrompt(const std::string& prompt, const std::str
     http.setHeader("Content-Type", "application/json");
     http.setHeader("Authorization", "Bearer " + _apiKey);
 
-    // Use custom endpoint if set, otherwise use default
-    std::string endpoint = _customEndpoint.empty() ? API_ENDPOINT : _customEndpoint;
+    // Use custom endpoint if set, otherwise use default.
+    // A custom base URL like "https://openrouter.ai/api/v1" is accepted;
+    // "/chat/completions" is appended automatically when missing.
+    std::string endpoint;
+    if (_customEndpoint.empty())
+    {
+        endpoint = API_ENDPOINT;
+    }
+    else
+    {
+        const std::string suffix = "/chat/completions";
+        if (_customEndpoint.size() >= suffix.size() &&
+            _customEndpoint.compare(_customEndpoint.size() - suffix.size(), suffix.size(), suffix) == 0)
+        {
+            endpoint = _customEndpoint;
+        }
+        else
+        {
+            std::string base = _customEndpoint;
+            while (!base.empty() && base.back() == '/')
+                base.pop_back();
+            endpoint = base + suffix;
+        }
+    }
 
     try {
         std::string response = http.post(endpoint, requestBody.dump());
