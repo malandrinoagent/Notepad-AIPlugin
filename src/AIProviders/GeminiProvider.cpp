@@ -17,7 +17,7 @@ GeminiProvider::GeminiProvider()
 
 void GeminiProvider::setApiKey(const std::string& key)
 {
-    _apiKey = key;
+    _apiKey = trimCopy(key);
 }
 
 std::string GeminiProvider::getApiKeyMasked() const
@@ -36,7 +36,7 @@ bool GeminiProvider::hasApiKey() const
 
 void GeminiProvider::setModel(const std::string& model)
 {
-    _model = model;
+    _model = trimCopy(model);
 }
 
 std::string GeminiProvider::getModel() const

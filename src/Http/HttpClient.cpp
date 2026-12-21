@@ -24,7 +24,14 @@ HttpClient::~HttpClient()
 
 void HttpClient::setHeader(const std::string& name, const std::string& value)
 {
-    _headers[name] = value;
+    // Strip CR/LF from header values: a pasted API key ending in \r\n
+    // would otherwise corrupt the Authorization header.
+    std::string cleanValue;
+    cleanValue.reserve(value.size());
+    for (char c : value)
+        if (c != '\r' && c != '\n')
+            cleanValue += c;
+    _headers[name] = cleanValue;
 }
 
 void HttpClient::clearHeaders()

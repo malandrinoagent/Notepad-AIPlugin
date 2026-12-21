@@ -17,7 +17,7 @@ OpenAIProvider::OpenAIProvider()
 
 void OpenAIProvider::setApiKey(const std::string& key)
 {
-    _apiKey = key;
+    _apiKey = trimCopy(key);
 }
 
 std::string OpenAIProvider::getApiKeyMasked() const
@@ -36,7 +36,7 @@ bool OpenAIProvider::hasApiKey() const
 
 void OpenAIProvider::setModel(const std::string& model)
 {
-    _model = model;
+    _model = trimCopy(model);
 }
 
 std::string OpenAIProvider::getModel() const

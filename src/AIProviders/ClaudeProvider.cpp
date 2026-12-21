@@ -17,7 +17,7 @@ ClaudeProvider::ClaudeProvider()
 
 void ClaudeProvider::setApiKey(const std::string& key)
 {
-    _apiKey = key;
+    _apiKey = trimCopy(key);
 }
 
 std::string ClaudeProvider::getApiKeyMasked() const
@@ -36,7 +36,7 @@ bool ClaudeProvider::hasApiKey() const
 
 void ClaudeProvider::setModel(const std::string& model)
 {
-    _model = model;
+    _model = trimCopy(model);
 }
 
 std::string ClaudeProvider::getModel() const

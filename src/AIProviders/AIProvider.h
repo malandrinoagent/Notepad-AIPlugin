@@ -16,6 +16,18 @@ enum class ProviderType
     Gemini = 2
 };
 
+// Trim leading/trailing whitespace (spaces, tabs, CR, LF).
+// Pasted API keys/URLs often carry invisible trailing CRLF
+// that would corrupt HTTP headers or host parsing.
+inline std::string trimCopy(const std::string& s)
+{
+    size_t b = s.find_first_not_of(" \t\r\n");
+    if (b == std::string::npos)
+        return std::string();
+    size_t e = s.find_last_not_of(" \t\r\n");
+    return s.substr(b, e - b + 1);
+}
+
 // Abstract base class for AI providers
 class AIProvider
 {
@@ -53,7 +65,7 @@ public:
     virtual std::vector<std::string> getAvailableModels() const = 0;
 
     // Set custom endpoint URL (empty string = use default)
-    virtual void setEndpoint(const std::string& endpoint) { _customEndpoint = endpoint; }
+    virtual void setEndpoint(const std::string& endpoint) { _customEndpoint = trimCopy(endpoint); }
 
     // Get endpoint URL
     virtual std::string getEndpoint() const { return _customEndpoint; }
