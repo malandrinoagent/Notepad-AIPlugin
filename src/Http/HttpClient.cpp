@@ -6,6 +6,7 @@
 #include <winhttp.h>
 #include <sstream>
 #include <stdexcept>
+#include <vector>
 
 #pragma comment(lib, "winhttp.lib")
 

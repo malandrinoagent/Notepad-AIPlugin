@@ -46,4 +46,9 @@
 #define IDC_DIFF_APPLY_BTN          3203
 #define IDC_DIFF_CANCEL_BTN         3204
 
+// Go To Line Dialog (from goLine.rc)
+#define IDD_PLUGINGOLINE_DEMO       2000
+#define ID_GOLINE_EDIT              2001
+#define ID_UGO_STATIC               2002
+
 #endif // RESOURCE_H
