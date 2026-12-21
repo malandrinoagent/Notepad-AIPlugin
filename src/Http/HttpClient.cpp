@@ -13,7 +13,7 @@
 #pragma comment(lib, "winhttp.lib")
 
 HttpClient::HttpClient()
-    : _timeoutMs(60000)
+    : _timeoutMs(300000) // 5 minutes default timeout
     , _lastStatusCode(0)
 {
 }
