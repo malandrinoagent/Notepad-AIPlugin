@@ -49,7 +49,7 @@ jobs:
             res\NppPluginDemo.res ^
             res\AIPanel.res ^
             res\goLine.res ^
-            user32.lib kernel32.lib gdi32.lib comctl32.lib ole32.lib version.lib shlwapi.lib advapi32.lib winhttp.lib
+            user32.lib kernel32.lib gdi32.lib comctl32.lib ole32.lib version.lib shlwapi.lib advapi32.lib winhttp.lib shell32.lib
 
       - name: Upload DLL artifact
         uses: actions/upload-artifact@v4
