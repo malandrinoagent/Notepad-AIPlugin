@@ -7,11 +7,14 @@
 #include <sstream>
 #include <stdexcept>
 #include <vector>
+#include <fstream>
+#include <iomanip>
 
 #pragma comment(lib, "winhttp.lib")
 
 HttpClient::HttpClient()
-    : _timeoutMs(60000) // 60 second default timeout
+    : _timeoutMs(60000)
+    , _lastStatusCode(0)
 {
 }
 
@@ -235,6 +238,7 @@ std::string HttpClient::performRequest(const std::string& url, const std::string
         &statusCode,
         &statusCodeSize,
         WINHTTP_NO_HEADER_INDEX);
+    _lastStatusCode = (int)statusCode;
 
     // Read response data
     std::string response;
@@ -267,4 +271,33 @@ std::string HttpClient::performRequest(const std::string& url, const std::string
     }
 
     return response;
+}
+
+void HttpClient::writeDebugLog(const std::string& endpoint, const std::string& response)
+{
+    char tempPath[MAX_PATH] = {0};
+    if (GetTempPathA(MAX_PATH, tempPath) == 0)
+        return;
+
+    std::string logPath = std::string(tempPath) + "notepad_aiplug_debug.log";
+    std::ofstream log(logPath, std::ios::app);
+    if (!log)
+        return;
+
+    SYSTEMTIME st;
+    GetLocalTime(&st);
+
+    log << "[" << std::setfill('0') << std::setw(2) << st.wHour << ":"
+        << std::setw(2) << st.wMinute << ":" << std::setw(2) << st.wSecond << "] "
+        << endpoint << " respLen=" << response.size() << " body=";
+
+    for (size_t i = 0; i < response.size() && i < 500; i++)
+    {
+        unsigned char c = (unsigned char)response[i];
+        if (c >= 32 && c < 127)
+            log << c;
+        else
+            log << "\\x" << std::hex << std::setw(2) << std::setfill('0') << (int)c;
+    }
+    log << "\n---\n";
 }

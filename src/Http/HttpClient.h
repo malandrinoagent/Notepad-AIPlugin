@@ -32,9 +32,16 @@ public:
     // Get last error message
     std::string getLastError() const { return _lastError; }
 
+    // Get last HTTP status code (0 if unavailable)
+    int getLastStatusCode() const { return _lastStatusCode; }
+
+    // Diagnostic: dump endpoint + raw response to TEMP log (notepad_aiplug_debug.log)
+    static void writeDebugLog(const std::string& endpoint, const std::string& response);
+
 private:
     std::map<std::string, std::string> _headers;
     int _timeoutMs;
+    int _lastStatusCode;
     std::string _lastError;
 
     // Parse URL into components

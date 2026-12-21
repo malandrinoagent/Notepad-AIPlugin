@@ -117,8 +117,9 @@ std::string OpenAIProvider::sendPrompt(const std::string& prompt, const std::str
         }
     }
 
+    std::string response;
     try {
-        std::string response = http.post(endpoint, requestBody.dump());
+        response = http.post(endpoint, requestBody.dump());
 
         json responseJson = json::parse(response);
 
@@ -137,6 +138,9 @@ std::string OpenAIProvider::sendPrompt(const std::string& prompt, const std::str
     }
     catch (const std::exception& e)
     {
+        // Diagnostic: dump endpoint + raw response to TEMP log
+        try { HttpClient::writeDebugLog(endpoint, response); } catch (...) {}
+
         // Re-throw with endpoint info if not already included
         std::string what = e.what();
         if (what.find("endpoint:") == std::string::npos)
