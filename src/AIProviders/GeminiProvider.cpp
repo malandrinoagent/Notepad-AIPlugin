@@ -107,7 +107,7 @@ std::string GeminiProvider::sendPrompt(const std::string& prompt, const std::str
     http.setHeader("Content-Type", "application/json");
     http.setHeader("Accept-Encoding", "identity");
 
-    std::string response = http.post(url, requestBody.dump());
+    std::string response = http.post(url, requestBody.dump(-1, ' ', true, json::error_handler_t::replace));
 
     // Parse response
     try

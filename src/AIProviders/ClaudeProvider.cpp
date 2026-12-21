@@ -92,7 +92,7 @@ std::string ClaudeProvider::sendPrompt(const std::string& prompt, const std::str
 
     // Use custom endpoint if set, otherwise use default
     std::string endpoint = _customEndpoint.empty() ? API_ENDPOINT : _customEndpoint;
-    std::string response = http.post(endpoint, requestBody.dump());
+    std::string response = http.post(endpoint, requestBody.dump(-1, ' ', true, json::error_handler_t::replace));
 
     // Parse response
     try

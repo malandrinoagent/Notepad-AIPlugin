@@ -119,7 +119,7 @@ std::string OpenAIProvider::sendPrompt(const std::string& prompt, const std::str
 
     std::string response;
     try {
-        response = http.post(endpoint, requestBody.dump());
+        response = http.post(endpoint, requestBody.dump(-1, ' ', true, json::error_handler_t::replace));
 
         json responseJson = json::parse(response);
 
