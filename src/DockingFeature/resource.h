@@ -38,6 +38,7 @@
 #define IDC_ADD_PROVIDER_BTN        3306
 #define IDC_REMOVE_PROVIDER_BTN     3307
 #define IDC_UPDATE_PROVIDER_BTN     3308
+#define IDC_PROVIDER_MODEL_EDIT     3309
 
 // Diff View Dialog
 #define IDD_DIFF_VIEW               3200

@@ -28,6 +28,7 @@ void SettingsDlg::initControls()
     _hNameEdit = ::GetDlgItem(_hSelf, IDC_PROVIDER_NAME_EDIT);
     _hKeyEdit = ::GetDlgItem(_hSelf, IDC_PROVIDER_KEY_EDIT);
     _hUrlEdit = ::GetDlgItem(_hSelf, IDC_PROVIDER_URL_EDIT);
+    _hModelEdit = ::GetDlgItem(_hSelf, IDC_PROVIDER_MODEL_EDIT);
     _hDefaultProviderCombo = ::GetDlgItem(_hSelf, IDC_DEFAULT_PROVIDER_COMBO);
     _hEditModeCombo = ::GetDlgItem(_hSelf, IDC_EDIT_MODE_COMBO);
 
@@ -35,6 +36,7 @@ void SettingsDlg::initControls()
     ::SendMessage(_hNameEdit, EM_SETLIMITTEXT, 255, 0);
     ::SendMessage(_hKeyEdit, EM_SETLIMITTEXT, 255, 0);
     ::SendMessage(_hUrlEdit, EM_SETLIMITTEXT, 512, 0);  // URLs can be longer
+    ::SendMessage(_hModelEdit, EM_SETLIMITTEXT, 255, 0);
 
     // Populate Edit Mode combo
     ::SendMessage(_hEditModeCombo, CB_RESETCONTENT, 0, 0);
@@ -47,6 +49,7 @@ void SettingsDlg::initControls()
     ::SetWindowText(_hNameEdit, TEXT(""));
     ::SetWindowText(_hKeyEdit, TEXT(""));
     ::SetWindowText(_hUrlEdit, TEXT(""));
+    ::SetWindowText(_hModelEdit, TEXT(""));
 }
 
 void SettingsDlg::populateProviderList()
@@ -89,6 +92,7 @@ void SettingsDlg::updateEditFields()
         ::SetWindowText(_hNameEdit, TEXT(""));
         ::SetWindowText(_hKeyEdit, TEXT(""));
         ::SetWindowText(_hUrlEdit, TEXT(""));
+        ::SetWindowText(_hModelEdit, TEXT(""));
         return;
     }
 
@@ -129,6 +133,22 @@ void SettingsDlg::updateEditFields()
     MultiByteToWideChar(CP_UTF8, 0, urlToShow.c_str(), -1, &wurl[0], len);
     ::SetWindowText(_hUrlEdit, wurl.c_str());
 
+    // Set model (show provider default if empty)
+    std::string modelToShow = provider.model;
+    if (modelToShow.empty())
+    {
+        switch (provider.apiType)
+        {
+            case APIType::OpenAI:  modelToShow = "gpt-4o"; break;
+            case APIType::Claude:  modelToShow = "claude-sonnet-4-20250514"; break;
+            case APIType::Gemini:  modelToShow = "gemini-1.5-pro"; break;
+        }
+    }
+    len = MultiByteToWideChar(CP_UTF8, 0, modelToShow.c_str(), -1, nullptr, 0);
+    std::wstring wmodel(len - 1, 0);
+    MultiByteToWideChar(CP_UTF8, 0, modelToShow.c_str(), -1, &wmodel[0], len);
+    ::SetWindowText(_hModelEdit, wmodel.c_str());
+
     // Disable name edit for built-in providers
     ::EnableWindow(_hNameEdit, !provider.isBuiltIn);
 }
@@ -165,6 +185,21 @@ void SettingsDlg::getEditFieldValues(AIProviderConfig& provider)
         provider.customEndpoint == "https://generativelanguage.googleapis.com/v1/models/{model}:generateContent")
     {
         provider.customEndpoint.clear();
+    }
+
+    // Get model
+    memset(buffer, 0, sizeof(buffer));
+    ::GetWindowText(_hModelEdit, buffer, 256);
+    len = WideCharToMultiByte(CP_UTF8, 0, buffer, -1, nullptr, 0, nullptr, nullptr);
+    provider.model.resize(len - 1);
+    WideCharToMultiByte(CP_UTF8, 0, buffer, -1, &provider.model[0], len, nullptr, nullptr);
+
+    // Clear model if it matches the provider default (so default is used)
+    if (provider.model == "gpt-4o" ||
+        provider.model == "claude-sonnet-4-20250514" ||
+        provider.model == "gemini-1.5-pro")
+    {
+        provider.model.clear();
     }
 }
 

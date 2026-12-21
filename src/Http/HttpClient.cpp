@@ -164,6 +164,13 @@ std::string HttpClient::performRequest(const std::string& url, const std::string
         throw std::runtime_error(_lastError);
     }
 
+    // Enable automatic gzip/deflate decompression. On Windows 8.1+ WinHTTP
+    // advertises "Accept-Encoding: gzip, deflate" automatically, but without
+    // this option the raw compressed bytes would be returned to the caller,
+    // breaking JSON parsing (invalid UTF-8 errors).
+    DWORD decompression = WINHTTP_DECOMPRESSION_FLAG_GZIP | WINHTTP_DECOMPRESSION_FLAG_DEFLATE;
+    WinHttpSetOption(hRequest, WINHTTP_OPTION_DECOMPRESSION, &decompression, sizeof(decompression));
+
     // Add headers
     for (const auto& header : _headers)
     {

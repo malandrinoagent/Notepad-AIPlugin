@@ -67,6 +67,11 @@ void Config::load()
             _providers[1].customEndpoint = claudeEndpoint;
         if (!geminiEndpoint.empty())
             _providers[2].customEndpoint = geminiEndpoint;
+
+        // Load models for built-in providers (empty string means use provider default)
+        _providers[0].model = readIniString(L"Models", L"OpenAI", "");
+        _providers[1].model = readIniString(L"Models", L"Claude", "");
+        _providers[2].model = readIniString(L"Models", L"Gemini", "");
     }
 
     // Load custom providers count
@@ -82,6 +87,7 @@ void Config::load()
         provider.apiKey = deobfuscate(readIniString(section, L"APIKey", ""));
         provider.apiType = static_cast<APIType>(readIniInt(section, L"APIType", 0));
         provider.customEndpoint = readIniString(section, L"CustomEndpoint", "");
+        provider.model = readIniString(section, L"Model", "");
         provider.isBuiltIn = false;
 
         if (!provider.name.empty())
@@ -117,6 +123,11 @@ void Config::save()
         writeIniString(L"Endpoints", L"OpenAI", _providers[0].customEndpoint);
         writeIniString(L"Endpoints", L"Claude", _providers[1].customEndpoint);
         writeIniString(L"Endpoints", L"Gemini", _providers[2].customEndpoint);
+
+        // Save models for built-in providers
+        writeIniString(L"Models", L"OpenAI", _providers[0].model);
+        writeIniString(L"Models", L"Claude", _providers[1].model);
+        writeIniString(L"Models", L"Gemini", _providers[2].model);
     }
 
     // Count custom providers (non-built-in)
@@ -144,6 +155,7 @@ void Config::save()
             writeIniString(section, L"APIKey", obfuscate(_providers[i].apiKey));
             writeIniInt(section, L"APIType", static_cast<int>(_providers[i].apiType));
             writeIniString(section, L"CustomEndpoint", _providers[i].customEndpoint);
+            writeIniString(section, L"Model", _providers[i].model);
 
             customIndex++;
         }

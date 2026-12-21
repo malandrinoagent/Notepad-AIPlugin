@@ -25,6 +25,7 @@ private:
     HWND _hNameEdit = nullptr;
     HWND _hKeyEdit = nullptr;
     HWND _hUrlEdit = nullptr;
+    HWND _hModelEdit = nullptr;
     HWND _hDefaultProviderCombo = nullptr;
     HWND _hEditModeCombo = nullptr;
 

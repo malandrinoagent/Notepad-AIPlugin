@@ -30,6 +30,7 @@ struct AIProviderConfig
     std::string apiKey;         // API key (can be empty)
     APIType apiType;            // API type (OpenAI, Claude, Gemini)
     std::string customEndpoint; // Optional custom API endpoint URL
+    std::string model;          // Model name (empty = provider default)
     bool isBuiltIn;             // true for default 3 providers (cannot delete)
 
     AIProviderConfig()

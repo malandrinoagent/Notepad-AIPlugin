@@ -68,7 +68,7 @@ AIProviderPtr ProviderFactory::createProviderFromConfig(const AIProviderConfig& 
         {
             auto openai = std::make_unique<OpenAIProvider>();
             openai->setApiKey(config.apiKey);
-            openai->setModel(globalConfig.getOpenAIModel());
+            openai->setModel(config.model.empty() ? globalConfig.getOpenAIModel() : config.model);
             if (!config.customEndpoint.empty())
             {
                 openai->setEndpoint(config.customEndpoint);
@@ -80,7 +80,7 @@ AIProviderPtr ProviderFactory::createProviderFromConfig(const AIProviderConfig& 
         {
             auto claude = std::make_unique<ClaudeProvider>();
             claude->setApiKey(config.apiKey);
-            claude->setModel(globalConfig.getClaudeModel());
+            claude->setModel(config.model.empty() ? globalConfig.getClaudeModel() : config.model);
             if (!config.customEndpoint.empty())
             {
                 claude->setEndpoint(config.customEndpoint);
@@ -92,7 +92,7 @@ AIProviderPtr ProviderFactory::createProviderFromConfig(const AIProviderConfig& 
         {
             auto gemini = std::make_unique<GeminiProvider>();
             gemini->setApiKey(config.apiKey);
-            gemini->setModel(globalConfig.getGeminiModel());
+            gemini->setModel(config.model.empty() ? globalConfig.getGeminiModel() : config.model);
             if (!config.customEndpoint.empty())
             {
                 gemini->setEndpoint(config.customEndpoint);
