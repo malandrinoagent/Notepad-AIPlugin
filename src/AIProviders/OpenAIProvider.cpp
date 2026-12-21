@@ -90,6 +90,7 @@ std::string OpenAIProvider::sendPrompt(const std::string& prompt, const std::str
     HttpClient http;
     http.setHeader("Content-Type", "application/json");
     http.setHeader("Authorization", "Bearer " + _apiKey);
+    http.setHeader("Accept-Encoding", "identity");
 
     // Use custom endpoint if set, otherwise use default.
     // A custom base URL like "https://openrouter.ai/api/v1" is accepted;

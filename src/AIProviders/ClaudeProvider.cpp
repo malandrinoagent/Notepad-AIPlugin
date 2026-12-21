@@ -88,6 +88,7 @@ std::string ClaudeProvider::sendPrompt(const std::string& prompt, const std::str
     http.setHeader("Content-Type", "application/json");
     http.setHeader("x-api-key", _apiKey);
     http.setHeader("anthropic-version", "2023-06-01");
+    http.setHeader("Accept-Encoding", "identity");
 
     // Use custom endpoint if set, otherwise use default
     std::string endpoint = _customEndpoint.empty() ? API_ENDPOINT : _customEndpoint;

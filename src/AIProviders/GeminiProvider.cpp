@@ -105,6 +105,7 @@ std::string GeminiProvider::sendPrompt(const std::string& prompt, const std::str
     // Send request
     HttpClient http;
     http.setHeader("Content-Type", "application/json");
+    http.setHeader("Accept-Encoding", "identity");
 
     std::string response = http.post(url, requestBody.dump());
 
