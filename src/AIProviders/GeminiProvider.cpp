@@ -130,7 +130,18 @@ std::string GeminiProvider::sendPrompt(const std::string& prompt, const std::str
                 {
                     if (part.contains("text"))
                     {
-                        result += part["text"].get<std::string>();
+                        if (part["text"].is_string())
+                        {
+                            result += part["text"].get<std::string>();
+                        }
+                        else if (part["text"].is_null())
+                        {
+                            // skip null text
+                        }
+                        else
+                        {
+                            result += part["text"].dump();
+                        }
                     }
                 }
                 return result;

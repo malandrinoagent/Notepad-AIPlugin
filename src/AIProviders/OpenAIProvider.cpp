@@ -131,7 +131,25 @@ std::string OpenAIProvider::sendPrompt(const std::string& prompt, const std::str
 
         if (responseJson.contains("choices") && responseJson["choices"].size() > 0)
         {
-            return responseJson["choices"][0]["message"]["content"].get<std::string>();
+            const auto& content = responseJson["choices"][0]["message"]["content"];
+            if (content.is_string())
+            {
+                return content.get<std::string>();
+            }
+            else if (content.is_null())
+            {
+                // Some models (e.g., reasoning models) may return null content
+                // Check if there's a reasoning field or tool_calls
+                if (responseJson["choices"][0]["message"].contains("reasoning"))
+                {
+                    return responseJson["choices"][0]["message"]["reasoning"].get<std::string>();
+                }
+                return "[model returned null content]";
+            }
+            else
+            {
+                return content.dump();
+            }
         }
 
         throw std::runtime_error("Unexpected response format [endpoint: " + endpoint + "]");

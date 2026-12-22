@@ -113,7 +113,18 @@ std::string ClaudeProvider::sendPrompt(const std::string& prompt, const std::str
             {
                 if (block["type"] == "text")
                 {
-                    result += block["text"].get<std::string>();
+                    if (block["text"].is_string())
+                    {
+                        result += block["text"].get<std::string>();
+                    }
+                    else if (block["text"].is_null())
+                    {
+                        // skip null text
+                    }
+                    else
+                    {
+                        result += block["text"].dump();
+                    }
                 }
             }
             return result;
